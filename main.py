@@ -7,6 +7,18 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+
+def get_setting(name: str, default: str | None = None) -> str | None:
+    """Read a setting from the environment, then Streamlit Cloud secrets."""
+    value = os.getenv(name)
+    if value:
+        return value
+
+    try:
+        return st.secrets.get(name, default)
+    except (FileNotFoundError, KeyError):
+        return default
+
 # Page configuration
 st.set_page_config(
     page_title="Resume Analyser",
@@ -189,15 +201,15 @@ but improve phrasing, structure, and impact.
 
 def analyse_resume(resume_text: str) -> str:
     """Send the resume to Groq and return the analysis."""
-    api_key = os.getenv("GROQ_API_KEY")
+    api_key = get_setting("GROQ_API_KEY")
     if not api_key or api_key == "your_groq_api_key_here":
         raise ValueError(
-            "GROQ_API_KEY is not set. Please add your key to the .env file."
+            "GROQ_API_KEY is not set. Add it to .env locally or Streamlit Cloud secrets."
         )
 
     client = Groq(api_key=api_key)
     prompt = build_prompt(resume_text)
-    model = os.getenv("GROQ_MODEL", "qwen/qwen3.6-27b")
+    model = get_setting("GROQ_MODEL", "qwen/qwen3.6-27b")
 
     response = client.chat.completions.create(
         model=model,

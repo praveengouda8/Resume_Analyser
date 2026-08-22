@@ -111,6 +111,38 @@ streamlit run main.py
 
 The app will open in your browser at **http://localhost:8501**
 
+## ☁️ Deploy to Streamlit Community Cloud
+
+1. **Rotate the Groq key** if it has ever been committed, shared, or exposed. Create a new key in the [Groq Console](https://console.groq.com/keys).
+2. Create a new **public GitHub repository** and push this project. The included `.gitignore` keeps `.env`, virtual environments, caches, and Streamlit secrets out of Git.
+3. Open [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+4. Select **Create app**, choose your repository and branch, and set the main file to `main.py`.
+5. In the app settings, open **Secrets** and add:
+
+       ```toml
+       GROQ_API_KEY = "your_new_groq_api_key"
+       GROQ_MODEL = "qwen/qwen3.6-27b"
+       ```
+
+6. Deploy the app. Streamlit Cloud installs the packages from `requirements.txt` automatically.
+
+The app reads `.env` when running locally and `st.secrets` when running on Streamlit Cloud. Never add either secret value to GitHub.
+
+### Push the project to GitHub
+
+From the project folder:
+
+```powershell
+git init
+git add main.py README.md requirements.txt .gitignore .streamlit/config.toml
+git commit -m "Prepare resume analyser for Streamlit Cloud"
+git branch -M main
+git remote add origin https://github.com/<your-username>/<your-repository>.git
+git push -u origin main
+```
+
+If Git is already initialized, skip `git init`. If `origin` already exists, update it with `git remote set-url origin ...`.
+
 ---
 
 ## 📝 Usage
