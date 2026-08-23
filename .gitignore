@@ -23,3 +23,13 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 *.local
+
+# Python tooling, retained for the remote project's files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.streamlit/secrets.toml
+Thumbs.db
