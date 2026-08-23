@@ -1,0 +1,8 @@
+<svg width="720" height="900" viewBox="0 0 720 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Praveen Kumar portrait placeholder</title>
+  <desc id="desc">A minimal geometric portrait placeholder for the portfolio profile image.</desc>
+  <rect width="720" height="900" fill="#e8ff4f"/>
+  <circle cx="360" cy="300" r="148" fill="#111111"/>
+  <path d="M118 822c16-193 101-286 242-286s226 93 242 286H118Z" fill="#111111"/>
+  <path d="M216 263c27-87 81-129 155-129 77 0 130 49 143 138-53-39-95-57-157-57-49 0-87 14-141 48Z" fill="#e8ff4f"/>
+</svg>
